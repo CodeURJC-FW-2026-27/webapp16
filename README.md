@@ -344,3 +344,39 @@ He implementado la creación, edición y borrado de productos, junto con la subi
 
 
 #### Video:[text](https://www.youtube.com/watch?v=YmY7Lme9KLQ)
+
+## Práctica 3
+
+### Participación de los integrantes
+
+#### Sergio
+
+_Pendiente de completar._
+
+#### Alejandro Delgado Merino
+
+_Pendiente de completar._
+
+#### Diego Fernández
+
+He implementado la zona de arrastrar y soltar junto con el selector estándar de archivos, la validación en cliente de tipo y tamaño con mensajes de Bootstrap debajo del campo, la vista previa inmediata dentro de la zona de subida, los botones de cambiar y quitar imagen, la carga de la imagen actual al editar, el campo `removeImage` y el borrado del fichero físico en `uploads/` desde el servidor, además de extraer la gestión de ficheros al módulo `src/image-files.js`.
+
+**Cinco commits más significativos**
+
+1. [Añadir zona de arrastrar y soltar al formulario de producto](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/a506720eca76a6b42c23286b15b10c99e2b2db2f)
+2. [Gestionar selección, drag and drop y validación de la imagen en cliente](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/2fdb8c9688b18ddddb485303519cb91a226cd3ab)
+3. [Integrar la vista previa en la zona de subida y mantener el foco al validar](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/fcc7aeaf44c2b483571324b2d98e2a96df28d49f)
+4. [Añadir vista previa y botón de quitar imagen al crear y editar](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/628f9b84d7ad0b51ee35db579fc26bd47137d4da)
+5. [Extraer la gestión de ficheros de imagen y borrar en el servidor la imagen quitada](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/ab12a10b0038d205ca2a258bc7a5d144ea5d9bb7)
+
+**Cinco archivos con mayor participación**
+
+1. [public/js/image-uploader.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/public/js/image-uploader.js): gestión de la selección, validación, vista previa y eliminación de imágenes en el cliente.
+2. [src/image-files.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/src/image-files.js): construcción de rutas públicas y borrado seguro de ficheros de `uploads/`.
+3. [views/form.html](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/views/form.html): estructura de la zona de subida, vista previa y campo `removeImage`.
+4. [public/css/product-form.css](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/public/css/product-form.css): estilos de la zona de subida, vista previa y acciones.
+5. [src/router.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/src/router.js): gestión de `removeImage` al editar y uso del módulo de ficheros de imagen.
+
+#### Ismael Sakhisada
+
+_Pendiente de completar._
