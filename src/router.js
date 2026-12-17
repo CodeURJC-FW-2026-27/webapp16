@@ -1,9 +1,8 @@
 import express from 'express';
 import { addProduct, addReview, deleteProduct, deleteReview, getProduct, getProducts, getReview, updateProduct, updateReview } from './database.js';
-import { unlink } from 'node:fs/promises';
-import { basename } from 'node:path';
 import { upload } from './upload.js';
 import { PRODUCT_GENDERS, PRODUCT_TYPES, PRODUCT_SIZES, validateProduct } from './product-validation.js';
+import { buildImagePath, deleteImageFile } from './image-files.js';
 
 const router = express.Router();
 const MIN_REVIEW_DATE = '2018-01-01';
@@ -120,20 +119,9 @@ router.get('/product/new', (req, res) => {
     res.render('form', getProductFormData());
 });
 
-async function removeUploadedFile(filePath) {
-    try {
-        await unlink(filePath);
-    } catch (error) {
-        if (error.code !== 'ENOENT') console.error(error);
-    }
-}
-
-async function removeProductImage(image) {
-    // Only remove files in uploads; keep the static demo images.
-    if (typeof image !== 'string' || !image.startsWith('/uploads/')) return;
-    const filename = image.slice('/uploads/'.length);
-    if (filename && filename !== '.' && filename !== '..' && filename === basename(filename)) {
-        await removeUploadedFile(`./uploads/${filename}`);
+async function cleanupUploadedFile(file) {
+    if (file) {
+        await deleteImageFile(buildImagePath(file.filename));
     }
 }
 
@@ -144,7 +132,7 @@ async function saveProduct(req, res, next) {
         const formLink = editing ? `/product/${req.params.id}/edit` : '/product/new';
         const existingProduct = editing ? await getProduct(req.params.id) : null;
         if (editing && !existingProduct) {
-            if (req.file) await removeUploadedFile(req.file.path);
+            await cleanupUploadedFile(req.file);
             return res.status(404).render('message', {
                 messageTitle: 'Producto no encontrado',
                 message: 'El producto que intentas editar no existe.',
@@ -168,7 +156,7 @@ async function saveProduct(req, res, next) {
             errors.push('Selecciona una imagen para el producto.');
         }
         if (errors.length > 0) {
-            if (req.file) await removeUploadedFile(req.file.path);
+            await cleanupUploadedFile(req.file);
             return res.status(400).render('message', {
                 messageTitle: editing ? 'No se ha podido editar el producto' : 'No se ha podido crear el producto',
                 message: 'Corrige los siguientes datos en el formulario.',
@@ -180,12 +168,19 @@ async function saveProduct(req, res, next) {
         }
 
         product.price = Number(product.price);
-        product.image = req.file ? `/uploads/${req.file.filename}` : existingProduct.image;
+        const removeExistingImage = editing
+            && !req.file
+            && body.removeImage === 'true';
+        product.image = req.file
+            ? buildImagePath(req.file.filename)
+            : editing && removeExistingImage
+                ? null
+                : existingProduct.image;
         let id;
         if (editing) {
             const updated = await updateProduct(req.params.id, product);
             if (!updated) {
-                if (req.file) await removeUploadedFile(req.file.path);
+                await cleanupUploadedFile(req.file);
                 return res.status(404).render('message', {
                     messageTitle: 'Producto no encontrado',
                     message: 'El producto ya no existe.',
@@ -198,8 +193,8 @@ async function saveProduct(req, res, next) {
             id = await addProduct(product);
         }
         saved = true;
-        if (editing && req.file) {
-            await removeProductImage(existingProduct.image);
+        if (editing && (req.file || removeExistingImage)) {
+            await deleteImageFile(existingProduct.image);
         }
         res.render('message', {
             messageTitle: editing ? 'Producto actualizado' : 'Producto creado',
@@ -209,7 +204,7 @@ async function saveProduct(req, res, next) {
         });
     } catch (error) {
         if (!saved && req.file) {
-            await removeUploadedFile(req.file.path);
+            await cleanupUploadedFile(req.file);
         }
         next(error);
     }
@@ -247,7 +242,7 @@ router.post('/product/:id/delete', async (req, res, next) => {
             });
         }
         // Reviews are embedded in the product and are deleted with it.
-        await removeProductImage(product.image);
+        await deleteImageFile(product.image);
         res.render('message', {
             messageTitle: 'Producto eliminado',
             message: 'El producto y sus reseñas se han eliminado correctamente.',
