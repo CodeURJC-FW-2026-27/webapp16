@@ -228,12 +228,23 @@ function initializeImageUploader() {
         state.imageInput.click();
     });
 
-    state.imageInput.addEventListener('invalid', () => {
+    state.imageInput.addEventListener('invalid', (event) => {
+        event.preventDefault();
+
         if (state.imageInput.validity.customError) {
             return;
         }
 
         showImageError('La imagen es obligatoria.', state);
+
+        const form = state.imageInput.form;
+        if (form && form.querySelector(':invalid') === state.imageInput) {
+            state.dropZone.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            });
+            state.dropZone.focus({ preventScroll: true });
+        }
     });
 
     state.imageRemoveButton.addEventListener('click', () => {
