@@ -5,70 +5,32 @@
         {{#search}}
         <p class="text-center">Resultados para "<strong>{{search}}</strong>"</p>
         {{/search}}
-        
+
         {{#category}}
         <p class="text-center">Categoría: <strong>{{category}}</strong></p>
         {{/category}}
 
-        <div class="row gx-4 gx-lg-5 row-cols-1 row-cols-md-2 row-cols-xl-3 justify-content-center">
-            {{#products}}
-            <div class="col mb-5">
-                <div class="card h-100">
-                    <!-- Product image -->
-                    <img class="card-img-top" src="{{image}}" alt="{{product}}" />
-                    
-                    <!-- Product details -->
-                    <div class="card-body p-4">
-                        <div class="text-center">
-                            <h5 class="fw-bolder">{{product}}</h5>
-                            ${{priceText}}
-                        </div>
-                    </div>
-                    
-                    <!-- Product actions -->
-                    <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                        <div class="text-center">
-                            <a class="btn btn-outline-dark mt-auto" href="/product/{{_id}}">Ver detalles</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {{/products}}
+        <div id="catalog-grid" class="row gx-4 gx-lg-5 row-cols-1 row-cols-md-2 row-cols-xl-3 justify-content-center">
+            {{> partials/product_cards }}
         </div>
 
         {{^hasProducts}}
         <p class="text-center">No se han encontrado productos.</p>
         {{/hasProducts}}
 
-        {{#hasProducts}}
-        <nav aria-label="Paginación">
-            <ul class="pagination justify-content-center">
-                {{#hasPrev}}
-                <li class="page-item">
-                    <a class="page-link" href="/?page={{prev}}{{{extra}}}">Anterior</a>
-                </li>
-                {{/hasPrev}}
+        <input type="hidden" id="catalog-page" value="{{currentPage}}">
+        <input type="hidden" id="catalog-total-pages" value="{{totalPages}}">
+        <input type="hidden" id="catalog-search" value="{{search}}">
+        <input type="hidden" id="catalog-category" value="{{category}}">
 
-                {{#pages}}
-                <li class="page-item{{#current}} active{{/current}}">
-                    {{#current}}
-                    <span class="page-link" aria-current="page">{{number}}</span>
-                    {{/current}}
-                    {{^current}}
-                    <a class="page-link" href="/?page={{number}}{{{extra}}}">{{number}}</a>
-                    {{/current}}
-                </li>
-                {{/pages}}
-                
-                {{#hasNext}}
-                <li class="page-item">
-                    <a class="page-link" href="/?page={{next}}{{{extra}}}">Siguiente</a>
-                </li>
-                {{/hasNext}}
-            </ul>
-        </nav>
-        {{/hasProducts}}
+        <div id="catalog-spinner" class="text-center my-4 d-none">
+            <div class="spinner-border text-dark" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+        </div>
     </div>
 </section>
+
+<script src="/js/catalog.js"></script>
 
 {{> partials/footer }}

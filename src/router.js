@@ -427,6 +427,54 @@ router.post('/product/:id/review/new', async (req, res, next) => {
     }
 });
 
+router.get('/products/load', async function (req, res) {
+    try {
+        const requestedPage = parseInt(req.query.page, 10);
+        if (!requestedPage || requestedPage < 1) {
+            return res.send('');
+        }
+
+        let search = '';
+        if (typeof req.query.search === 'string') {
+            search = req.query.search.trim();
+        }
+
+        let category = '';
+        if (typeof req.query.category === 'string') {
+            category = req.query.category;
+        }
+
+        const result = await getProducts({
+            page: requestedPage,
+            search: search,
+            category: category
+        });
+
+        // Evita devolver productos repetidos si se pide una página mayor que totalPages
+        if (requestedPage > result.totalPages) {
+            return res.send('');
+        }
+
+        const productsView = [];
+        for (let i = 0; i < result.products.length; i++) {
+            const product = result.products[i];
+            productsView.push({
+                _id: product._id,
+                product: product.product,
+                image: product.image,
+                priceText: Number(product.price).toFixed(2)
+            });
+        }
+
+        res.render('partials/product_cards', {
+            products: productsView
+        });
+    } catch (error) {
+        console.error('Error al cargar más productos:', error);
+        res.status(500).send('Error al cargar productos');
+    }
+});
+
 router.get('/', async (req, res, next) => {
     try {
         const requestedPage = Number(req.query.page);
