@@ -96,6 +96,7 @@
 
 /* Image uploader */
 .image-drop-zone {
+    position: relative;
     padding: 2rem 1.5rem;
     border: 2px dashed #d9d1c4;
     border-radius: 0.5rem;
@@ -106,12 +107,14 @@
 }
 
 .image-drop-zone:hover,
-.image-drop-zone:focus-visible {
+.image-drop-zone:focus-visible,
+.image-drop-zone:focus-within {
     border-color: #3d2314;
     background-color: #fafafa;
 }
 
-.image-drop-zone:focus-visible {
+.image-drop-zone:focus-visible,
+.image-drop-zone:focus-within {
     outline: 2px solid #3d2314;
     outline-offset: 2px;
 }
@@ -123,6 +126,13 @@
 
 .image-drop-zone.is-invalid {
     border-color: #dc3545;
+}
+
+.image-drop-zone.has-image {
+    border-width: 1px;
+    border-color: #d9d1c4;
+    background-color: #fafafa;
+    cursor: default;
 }
 
 .image-drop-zone-icon {
@@ -148,7 +158,6 @@
 }
 
 .image-preview {
-    margin-top: 1rem;
     text-align: center;
 }
 
@@ -167,6 +176,21 @@
     overflow-wrap: anywhere;
 }
 
+.image-preview-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.image-preview-help {
+    margin-bottom: 0;
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
 @media (max-width: 575.98px) {
     .image-drop-zone {
         padding: 1.5rem 1rem;
@@ -174,5 +198,13 @@
 
     .image-drop-zone-text .btn {
         margin-top: 0.35rem;
+    }
+
+    .image-preview-actions {
+        flex-direction: column;
+    }
+
+    .image-preview-actions .btn {
+        width: 100%;
     }
 }

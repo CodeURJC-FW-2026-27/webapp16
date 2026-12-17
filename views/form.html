@@ -58,20 +58,29 @@
                 <div class="new-product-field">
                     <label class="form-label" for="image">Imagen del producto</label>
                     <div id="image-drop-zone" class="image-drop-zone" role="button" tabindex="0" aria-label="Selecciona o arrastra una imagen"{{#editing}}{{#product.image}} data-existing-image="{{product.image}}"{{/product.image}}{{/editing}}>
-                        <i class="bi bi-cloud-arrow-up image-drop-zone-icon" aria-hidden="true"></i>
-                        <p class="image-drop-zone-text">Arrastra una imagen aquí o <label class="btn btn-outline-secondary btn-sm" for="image">selecciona un archivo</label></p>
-                        <p class="image-drop-zone-help">JPG, PNG, WEBP o GIF. Máximo 5 MB.</p>
+                        <div id="image-drop-zone-prompt">
+                            <i class="bi bi-cloud-arrow-up image-drop-zone-icon" aria-hidden="true"></i>
+                            <p class="image-drop-zone-text">Arrastra una imagen aquí o <label class="btn btn-outline-secondary btn-sm" for="image">selecciona un archivo</label></p>
+                            <p class="image-drop-zone-help">JPG, PNG, WEBP o GIF. Máximo 5 MB.</p>
+                        </div>
+                        <div id="image-preview" class="image-preview d-none">
+                            <img id="image-preview-img" class="image-preview-img img-fluid" alt="Vista previa de la imagen" />
+                            <p id="image-preview-name" class="image-preview-name"></p>
+                            <div class="image-preview-actions">
+                                <label class="btn btn-outline-secondary btn-sm" for="image">
+                                    <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                                    Cambiar imagen
+                                </label>
+                                <button type="button" id="image-remove-button" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash" aria-hidden="true"></i>
+                                    Quitar imagen
+                                </button>
+                            </div>
+                            <p class="image-preview-help">o arrastra otra imagen aquí</p>
+                        </div>
                         <input class="visually-hidden" id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" {{#imageRequired}}required{{/imageRequired}} />
                     </div>
                     <div class="invalid-feedback" id="image-feedback"></div>
-                    <div id="image-preview" class="image-preview d-none">
-                        <img id="image-preview-img" class="image-preview-img img-fluid" alt="Vista previa de la imagen" />
-                        <p id="image-preview-name" class="image-preview-name"></p>
-                        <button type="button" id="image-remove-button" class="btn btn-outline-danger btn-sm">
-                            <i class="bi bi-trash" aria-hidden="true"></i>
-                            Quitar imagen
-                        </button>
-                    </div>
                     <input type="hidden" name="removeImage" id="remove-image" value="false" />
                 </div>
                 <div class="new-product-actions">

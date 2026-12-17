@@ -16,38 +16,84 @@ function validateImageFile(file) {
     return '';
 }
 
-function showImageError(message, dropZone, imageInput, imageFeedback) {
-    dropZone.classList.add('is-invalid');
-    imageInput.classList.add('is-invalid');
-    imageFeedback.textContent = message;
-    imageFeedback.classList.add('d-block');
-    imageInput.setCustomValidity(message);
+function showImageError(message, state) {
+    state.dropZone.classList.add('is-invalid');
+    state.imageInput.classList.add('is-invalid');
+    state.imageFeedback.textContent = message;
+    state.imageFeedback.classList.add('d-block');
+    state.imageInput.setCustomValidity(message);
 }
 
-function clearImageError(dropZone, imageInput, imageFeedback) {
-    dropZone.classList.remove('is-invalid');
-    imageInput.classList.remove('is-invalid');
-    imageFeedback.textContent = '';
-    imageFeedback.classList.remove('d-block');
-    imageInput.setCustomValidity('');
+function clearImageError(state) {
+    state.dropZone.classList.remove('is-invalid');
+    state.imageInput.classList.remove('is-invalid');
+    state.imageFeedback.textContent = '';
+    state.imageFeedback.classList.remove('d-block');
+    state.imageInput.setCustomValidity('');
 }
 
-function manageSelectedFile(file, dropZone, imageInput, imageFeedback) {
-    const errorMessage = validateImageFile(file);
+function showImagePreview(url, name, state) {
+    state.imagePreviewImg.src = url;
+    state.imagePreviewName.textContent = name;
+    state.imagePreview.classList.remove('d-none');
+    state.dropZonePrompt.classList.add('d-none');
+    state.dropZone.classList.add('has-image');
+}
 
-    if (errorMessage) {
-        imageInput.value = '';
-        showImageError(errorMessage, dropZone, imageInput, imageFeedback);
+function hideImagePreview(state) {
+    state.imagePreview.classList.add('d-none');
+    state.imagePreviewImg.src = '';
+    state.imagePreviewName.textContent = '';
+    state.dropZonePrompt.classList.remove('d-none');
+    state.dropZone.classList.remove('has-image');
+}
+
+function revokeTemporaryUrl(state) {
+    if (state.objectUrl) {
+        URL.revokeObjectURL(state.objectUrl);
+        state.objectUrl = null;
+    }
+}
+
+function showExistingImage(state) {
+    showImagePreview(
+        state.existingImage,
+        'Imagen actual',
+        state
+    );
+}
+
+function resetImagePreviewToBase(state) {
+    if (state.existingImage && !state.existingImageRemoved) {
+        showExistingImage(state);
         return;
     }
 
-    clearImageError(dropZone, imageInput, imageFeedback);
+    hideImagePreview(state);
 }
 
-function setInputFile(file, imageInput) {
+function manageSelectedFile(file, state) {
+    const errorMessage = validateImageFile(file);
+
+    if (errorMessage) {
+        state.imageInput.value = '';
+        showImageError(errorMessage, state);
+        revokeTemporaryUrl(state);
+        resetImagePreviewToBase(state);
+        return;
+    }
+
+    revokeTemporaryUrl(state);
+    state.objectUrl = URL.createObjectURL(file);
+    showImagePreview(state.objectUrl, file.name, state);
+    state.removeImageInput.value = 'false';
+    clearImageError(state);
+}
+
+function setInputFile(file, state) {
     const transfer = new DataTransfer();
     transfer.items.add(file);
-    imageInput.files = transfer.files;
+    state.imageInput.files = transfer.files;
 }
 
 function hasDraggedFiles(dataTransfer) {
@@ -60,18 +106,18 @@ function preventWindowFileOpen(event) {
     }
 }
 
-function createDragHandlers(dropZone, imageInput, imageFeedback) {
+function createDragHandlers(state) {
     let dragEnterCount = 0;
 
     function handleDragEnter(event) {
         event.preventDefault();
         dragEnterCount += 1;
-        dropZone.classList.add('is-dragover');
+        state.dropZone.classList.add('is-dragover');
     }
 
     function handleDragOver(event) {
         event.preventDefault();
-        dropZone.classList.add('is-dragover');
+        state.dropZone.classList.add('is-dragover');
     }
 
     function handleDragLeave(event) {
@@ -79,22 +125,22 @@ function createDragHandlers(dropZone, imageInput, imageFeedback) {
         dragEnterCount = Math.max(0, dragEnterCount - 1);
 
         if (dragEnterCount === 0) {
-            dropZone.classList.remove('is-dragover');
+            state.dropZone.classList.remove('is-dragover');
         }
     }
 
     function handleDrop(event) {
         event.preventDefault();
         dragEnterCount = 0;
-        dropZone.classList.remove('is-dragover');
+        state.dropZone.classList.remove('is-dragover');
 
         const file = event.dataTransfer.files[0];
         if (!file) {
             return;
         }
 
-        setInputFile(file, imageInput);
-        manageSelectedFile(file, dropZone, imageInput, imageFeedback);
+        setInputFile(file, state);
+        manageSelectedFile(file, state);
     }
 
     return {
@@ -105,6 +151,22 @@ function createDragHandlers(dropZone, imageInput, imageFeedback) {
     };
 }
 
+function removeSelectedImage(state) {
+    state.imageInput.value = '';
+    revokeTemporaryUrl(state);
+    hideImagePreview(state);
+    clearImageError(state);
+
+    if (state.existingImage) {
+        state.removeImageInput.value = 'true';
+        state.existingImageRemoved = true;
+    } else {
+        state.removeImageInput.value = 'false';
+    }
+
+    state.dropZone.focus();
+}
+
 function initializeImageUploader() {
     const dropZone = document.getElementById('image-drop-zone');
 
@@ -112,61 +174,73 @@ function initializeImageUploader() {
         return;
     }
 
-    const imageInput = document.getElementById('image');
-    const imagePreview = document.getElementById('image-preview');
-    const imagePreviewImg = document.getElementById('image-preview-img');
-    const imagePreviewName = document.getElementById('image-preview-name');
-    const imageRemoveButton = document.getElementById('image-remove-button');
-    const imageFeedback = document.getElementById('image-feedback');
-    const removeImageInput = document.getElementById('remove-image');
+    const state = {
+        dropZone,
+        dropZonePrompt: document.getElementById('image-drop-zone-prompt'),
+        imageInput: document.getElementById('image'),
+        imagePreview: document.getElementById('image-preview'),
+        imagePreviewImg: document.getElementById('image-preview-img'),
+        imagePreviewName: document.getElementById('image-preview-name'),
+        imageRemoveButton: document.getElementById('image-remove-button'),
+        imageFeedback: document.getElementById('image-feedback'),
+        removeImageInput: document.getElementById('remove-image'),
+        objectUrl: null,
+        existingImage: dropZone.dataset.existingImage || '',
+        existingImageRemoved: false,
+    };
 
-    if (!imageInput || !imageFeedback) {
+    if (!state.dropZonePrompt || !state.imageInput || !state.imageFeedback ||
+        !state.imagePreview || !state.imagePreviewImg ||
+        !state.imagePreviewName || !state.imageRemoveButton ||
+        !state.removeImageInput) {
         return;
     }
 
-    const dragHandlers = createDragHandlers(dropZone, imageInput, imageFeedback);
+    const dragHandlers = createDragHandlers(state);
 
-    imageInput.addEventListener('change', () => {
-        const file = imageInput.files[0];
+    state.imageInput.addEventListener('change', () => {
+        const file = state.imageInput.files[0];
         if (file) {
-            manageSelectedFile(file, dropZone, imageInput, imageFeedback);
+            manageSelectedFile(file, state);
         }
     });
 
-    dropZone.addEventListener('dragenter', dragHandlers.handleDragEnter);
-    dropZone.addEventListener('dragover', dragHandlers.handleDragOver);
-    dropZone.addEventListener('dragleave', dragHandlers.handleDragLeave);
-    dropZone.addEventListener('drop', dragHandlers.handleDrop);
+    state.dropZone.addEventListener('dragenter', dragHandlers.handleDragEnter);
+    state.dropZone.addEventListener('dragover', dragHandlers.handleDragOver);
+    state.dropZone.addEventListener('dragleave', dragHandlers.handleDragLeave);
+    state.dropZone.addEventListener('drop', dragHandlers.handleDrop);
 
-    dropZone.addEventListener('click', (event) => {
+    state.dropZone.addEventListener('click', (event) => {
         if (event.target.closest('label, input, button')) {
             return;
         }
 
-        imageInput.click();
+        state.imageInput.click();
     });
 
-    dropZone.addEventListener('keydown', (event) => {
-        if (event.target !== dropZone || !['Enter', ' '].includes(event.key)) {
+    state.dropZone.addEventListener('keydown', (event) => {
+        if (event.target !== state.dropZone ||
+            !['Enter', ' '].includes(event.key)) {
             return;
         }
 
         event.preventDefault();
-        imageInput.click();
+        state.imageInput.click();
     });
 
-    imageInput.addEventListener('invalid', () => {
-        if (imageInput.validity.customError) {
+    state.imageInput.addEventListener('invalid', () => {
+        if (state.imageInput.validity.customError) {
             return;
         }
 
-        showImageError(
-            'La imagen es obligatoria.',
-            dropZone,
-            imageInput,
-            imageFeedback
-        );
+        showImageError('La imagen es obligatoria.', state);
     });
+
+    state.imageRemoveButton.addEventListener('click', () => {
+        removeSelectedImage(state);
+    });
+
+    resetImagePreviewToBase(state);
 
     window.addEventListener('dragover', preventWindowFileOpen);
     window.addEventListener('drop', preventWindowFileOpen);
