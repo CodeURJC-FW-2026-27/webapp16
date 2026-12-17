@@ -486,12 +486,7 @@ router.get('/', async (req, res, next) => {
             ...product,
             priceText: Number(product.price).toFixed(2),
         }));
-        const extra = (search ? `&search=${encodeURIComponent(search)}` : '')
-            + (category ? `&category=${encodeURIComponent(category)}` : '');
-        const pages = Array.from({ length: totalPages }, (_, index) => {
-            const number = index + 1;
-            return { number, current: number === page };
-        });
+       
 
         res.render('index', {
             products: productsView,
@@ -500,12 +495,6 @@ router.get('/', async (req, res, next) => {
             hasProducts: products.length > 0,
             currentPage: page,
             totalPages,
-            pages,
-            hasPrev: page > 1,
-            hasNext: page < totalPages,
-            prev: page - 1,
-            next: page + 1,
-            extra,
         });
     } catch (error) {
         next(error);
