@@ -121,5 +121,114 @@
     "materials": "75% algodón, 22% poliamida y 3% elastano con refuerzo en puntera y talón.",
     "image": "/uploads/calcetines.jpg",
     "reviews": []
+  },
+
+  {
+    "product": "Camisa de lino hombre",
+    "price": 32.00,
+    "gender": "Hombre",
+    "productType": "Camisa",
+    "colour": "Beige",
+    "sizes": ["S", "M", "L", "XL"],
+    "comment": "Camisa ligera de manga larga y corte regular, ideal para entretiempo y looks informales.",
+    "materials": "100% lino transpirable",
+    "image": "/uploads/camisa-lino.jpg",
+    "reviews": []
+  },
+  {
+    "product": "Abrigo de lana hombre",
+    "price": 79.00,
+    "gender": "Hombre",
+    "productType": "Abrigo",
+    "colour": "Gris oscuro",
+    "sizes": ["S", "M", "L", "XL"],
+    "comment": "Abrigo largo con bolsillos laterales para los días fríos.",
+    "materials": "Mezcla de lana y poliéster con forro interior satinado.",
+    "image": "/uploads/abrigo-hombre.jpg",
+    "reviews": []
+  },
+  {
+    "product": "Pantalón chino hombre",
+    "price": 36.00,
+    "gender": "Hombre",
+    "productType": "Pantalón",
+    "colour": "Verde oliva",
+    "sizes": ["S", "M", "L", "XL"],
+    "comment": "Pantalón chino cómodo de pierna ligeramente ajustada.",
+    "materials": "98% algodón y 2% elastano de tacto suave.",
+    "image": "/uploads/pantalon-chino.jpg",
+    "reviews": []
+  },
+  {
+    "product": "Polo manga corta hombre",
+    "price": 26.00,
+    "gender": "Hombre",
+    "productType": "Polo",
+    "colour": "Azul marino",
+    "sizes": ["S", "M", "L", "XL"],
+    "comment": "Polo clásico de punto piqué con cuello abotonado y ajuste cómodo para uso diario.",
+    "materials": "100% algodón piqué transpirable con cuello y puños de canalé.",
+    "image": "/uploads/polo-hombre.jpg",
+    "reviews": []
+  },
+  {
+    "product": "Botas de piel hombre",
+    "price": 65.00,
+    "gender": "Hombre",
+    "productType": "Calzado",
+    "colour": "Marrón",
+    "sizes": ["S", "M", "L", "XL"],
+    "comment": "Botas resistentes con cierre de cordones y suela dentada para mayor agarre en invierno.",
+    "materials": "Exterior en piel sintética de acabado mate con suela de goma antideslizante.",
+    "image": "/uploads/botas.jpg",
+    "reviews": []
+  },
+  {
+    "product": "Vestido midi floral mujer",
+    "price": 44.00,
+    "gender": "Mujer",
+    "productType": "Vestido",
+    "colour": "Multicolor",
+    "sizes": ["XS", "S", "M", "L"],
+    "comment": "Vestido de largo midi con estampado floral y caída fluida, ideal para primavera y verano.",
+    "materials": "Tejido de viscosa ligera con forro interior suave.",
+    "image": "/uploads/vestido.jpg",
+    "reviews": []
+  },
+  {
+    "product": "Falda plisada mujer",
+    "price": 28.00,
+    "gender": "Mujer",
+    "productType": "Falda",
+    "colour": "Burdeos",
+    "sizes": ["XS", "S", "M", "L"],
+    "comment": "Falda plisada de cintura elástica que combina fácilmente con camisetas o jerséis de punto.",
+    "materials": "Poliéster ligero de caída fluida con cintura cómoda.",
+    "image": "/uploads/falda.jpg",
+    "reviews": []
+  },
+  {
+    "product": "Jersey de punto mujer",
+    "price": 34.00,
+    "gender": "Mujer",
+    "productType": "Jersey",
+    "colour": "Crema",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "comment": "Jersey suave de cuello redondo y corte ligeramente holgado para los meses fríos.",
+    "materials": "Mezcla de acrílico, algodón y elastano de tacto cálido.",
+    "image": "/uploads/jersey.jpg",
+    "reviews": []
+  },
+  {
+    "product": "Zapatillas deportivas unisex",
+    "price": 55.00,
+    "gender": "Unisex",
+    "productType": "Calzado",
+    "colour": "Blanco",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "comment": "Zapatillas urbanas de perfil bajo con plantilla acolchada pensadas para caminar todo el día.",
+    "materials": "Exterior sintético de fácil limpieza con suela de caucho flexible.",
+    "image": "/uploads/zapatillas-unisex.jpg",
+    "reviews": []
   }
 ]
