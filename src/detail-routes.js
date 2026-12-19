@@ -9,7 +9,11 @@ const router = express.Router();
 function readValidReview(req, res) {
     const reviewInput = getReviewFromBody(req.body);
     const errors = validateReview(reviewInput);
-    if (errors.length > 0) {
+    let errorCount = 0;
+    for (const field in errors) {
+        errorCount++;
+    }
+    if (errorCount > 0) {
         res.status(400).json({ errors: errors });
         return null;
     }
@@ -21,6 +25,10 @@ function readValidReview(req, res) {
         comment: reviewInput.comment,
     };
     return cleanReview;
+}
+
+function renderReviewCard(res, review, callback) {
+    res.render('partials/review_card', review, callback);
 }
 
 router.delete('/product/:id', async (req, res, next) => {
@@ -50,7 +58,14 @@ router.post('/product/:id/reviews', async (req, res, next) => {
             res.status(404).json({ message: 'No se encontró el producto solicitado.' });
             return;
         }
-        res.status(201).json({ review: savedReview });
+        res.status(201);
+        renderReviewCard(res, savedReview, function (error, html) {
+            if (error) {
+                next(error);
+                return;
+            }
+            res.json({ html: html });
+        });
     } catch (error) {
         next(error);
     }
@@ -76,7 +91,13 @@ router.put('/product/:id/reviews/:reviewId', async (req, res, next) => {
             rating: review.rating,
             comment: review.comment,
         };
-        res.json({ review: updatedReview });
+        renderReviewCard(res, updatedReview, function (error, html) {
+            if (error) {
+                next(error);
+                return;
+            }
+            res.json({ html: html });
+        });
     } catch (error) {
         next(error);
     }
