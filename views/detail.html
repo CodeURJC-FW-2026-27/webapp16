@@ -4,7 +4,17 @@
         <section aria-labelledby="product-title">
             <div class="row gx-4 gx-lg-5 align-items-center">
                 <div class="col-md-6 mb-4 mb-md-0">
+                    {{#product.image}}
                     <img class="img-fluid rounded" src="{{product.image}}" alt="{{product.product}}" />
+                    {{/product.image}}
+                    {{^product.image}}
+                    <div class="ratio ratio-2x3">
+                        <div class="bg-light text-secondary rounded d-flex flex-column align-items-center justify-content-center">
+                            <i class="bi bi-image fs-1" aria-hidden="true"></i>
+                            <span>Sin imagen</span>
+                        </div>
+                    </div>
+                    {{/product.image}}
                 </div>
                 <div class="col-md-6">
                     <h2 class="h1 fw-bolder" id="product-title">{{product.product}}</h2>

@@ -2,7 +2,17 @@
 <div class="col mb-5">
     <div class="card h-100">
         
+        {{#image}}
         <img class="card-img-top" src="{{image}}" alt="{{product}}" />
+        {{/image}}
+        {{^image}}
+        <div class="ratio ratio-2x3">
+            <div class="card-img-top bg-light text-secondary d-flex flex-column align-items-center justify-content-center">
+                <i class="bi bi-image fs-1" aria-hidden="true"></i>
+                <span>Sin imagen</span>
+            </div>
+        </div>
+        {{/image}}
 
         
         <div class="card-body p-4">
