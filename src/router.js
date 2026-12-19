@@ -1,11 +1,35 @@
 import express from 'express';
-import { addProduct, getProduct, getProducts, updateProduct } from './database.js';
+import { addProduct, findProductByName, getProduct, getProducts, updateProduct } from './database.js';
 import { upload } from './upload.js';
 import { PRODUCT_GENDERS, PRODUCT_TYPES, PRODUCT_SIZES, validateProduct } from './product-validation.js';
 import { buildImagePath, deleteImageFile } from './image-files.js';
 import { getRatingOptions, getToday } from './review-validation.js';
 
 const router = express.Router();
+
+router.get('/api/products/check-name', async (req, res) => {
+    const name = typeof req.query.name === 'string' ? req.query.name.trim() : '';
+    const excludedId = typeof req.query.excludedId === 'string' ? req.query.excludedId : '';
+    if (!name || name.length > 80 || !/^[A-ZÁÉÍÓÚÜÑ]/.test(name)) {
+        return res.status(400).json({ available: false, message: 'Introduce un nombre válido que comience con mayúscula y tenga como máximo 80 caracteres.' });
+    }
+    if (excludedId && !/^[a-f\d]{24}$/i.test(excludedId)) {
+        return res.status(400).json({ available: false, message: 'El identificador del producto no es válido.' });
+    }
+    try {
+        if (excludedId && !await getProduct(excludedId)) {
+            return res.status(404).json({ available: false, message: 'El producto que intentas editar no existe.' });
+        }
+        const existingProduct = await findProductByName(name, excludedId);
+        res.json({
+            available: !existingProduct,
+            message: existingProduct ? 'Ya existe un producto con ese nombre.' : '',
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ available: false, message: 'No se ha podido comprobar el nombre. Inténtalo de nuevo.' });
+    }
+});
 
 function getProductFormData(product = {}) {
     const editing = Boolean(product._id);
