@@ -1,9 +1,9 @@
 import express from 'express';
-import { addProduct, addReview, deleteProduct, deleteReview, getProduct, getProducts, getReview, updateProduct, updateReview } from './database.js';
+import { addProduct, getProduct, getProducts, updateProduct } from './database.js';
 import { upload } from './upload.js';
 import { PRODUCT_GENDERS, PRODUCT_TYPES, PRODUCT_SIZES, validateProduct } from './product-validation.js';
 import { buildImagePath, deleteImageFile } from './image-files.js';
-import { getRatingOptions, getReviewFromBody, getToday, validateReview } from './review-validation.js';
+import { getRatingOptions, getToday } from './review-validation.js';
 
 const router = express.Router();
 
@@ -154,30 +154,6 @@ router.get('/product/:id/edit', async (req, res, next) => {
 
 router.post('/product/:id/edit', receiveProductImage, saveProduct);
 
-router.post('/product/:id/delete', async (req, res, next) => {
-    try {
-        const product = await getProduct(req.params.id);
-        const deleted = product && await deleteProduct(req.params.id);
-        if (!deleted) {
-            return res.status(404).render('message', {
-                messageTitle: 'Producto no encontrado',
-                message: 'El producto que intentas borrar no existe.',
-                link: '/',
-            });
-        }
-        // Reviews are embedded in the product and are deleted with it.
-        await deleteImageFile(product.image);
-        res.render('message', {
-            messageTitle: 'Producto eliminado',
-            message: 'El producto y sus reseñas se han eliminado correctamente.',
-            link: '/',
-            buttonText: 'Volver a la página principal',
-        });
-    } catch (error) {
-        next(error);
-    }
-});
-
 router.get('/product/:id', async (req, res, next) => {
     try {
         const product = await getProduct(req.params.id);
@@ -199,147 +175,6 @@ router.get('/product/:id', async (req, res, next) => {
             formTitle: 'Crear una reseña',
             formAction: `/product/${product._id}/review/new#review-form`,
             submitText: 'Crear reseña',
-        });
-    } catch (error) {
-        next(error);
-    }
-});
-
-router.get('/product/:id/review/:reviewId/edit', async (req, res, next) => {
-    try {
-        const review = await getReview(req.params.id, req.params.reviewId);
-        if (!review) {
-            return res.status(404).render('message', {
-                messageTitle: 'Reseña no encontrada',
-                message: 'No se encontró el producto o la reseña solicitada.',
-                link: '/',
-                buttonText: 'Volver al catálogo',
-            });
-        }
-        res.render('edit_review', {
-            productDetail: true,
-            productId: req.params.id,
-            review,
-            today: getToday(),
-            ratingOptions: getRatingOptions(review.rating),
-            formTitle: 'Editar reseña',
-            formAction: `/product/${req.params.id}/review/${review._id}/edit#review-form`,
-            submitText: 'Guardar cambios',
-            cancelLink: `/product/${req.params.id}`,
-        });
-    } catch (error) {
-        next(error);
-    }
-});
-
-router.post('/product/:id/review/:reviewId/edit', async (req, res, next) => {
-    try {
-        const existingReview = await getReview(req.params.id, req.params.reviewId);
-        if (!existingReview) {
-            return res.status(404).render('message', {
-                messageTitle: 'Reseña no encontrada',
-                message: 'No se encontró el producto o la reseña solicitada.',
-                link: '/',
-                buttonText: 'Volver al catálogo',
-            });
-        }
-
-        const reviewInput = getReviewFromBody(req.body);
-        const errors = validateReview(reviewInput);
-        if (errors.length > 0) {
-            return res.status(400).render('message', {
-                messageTitle: 'Error de validación',
-                message: errors.join(' '),
-                link: `/product/${req.params.id}/review/${req.params.reviewId}/edit`,
-                buttonText: 'Volver al formulario',
-            });
-        }
-
-        const updated = await updateReview(req.params.id, req.params.reviewId, {
-            ...reviewInput,
-            rating: Number(reviewInput.rating),
-        });
-        if (!updated) {
-            return res.status(404).render('message', {
-                messageTitle: 'Reseña no encontrada',
-                message: 'No se encontró el producto o la reseña solicitada.',
-                link: '/',
-                buttonText: 'Volver al catálogo',
-            });
-        }
-        res.render('message', {
-            messageTitle: 'Reseña guardada',
-            message: 'Los cambios de la reseña se han guardado correctamente.',
-            link: `/product/${req.params.id}`,
-            buttonText: 'Volver al producto',
-        });
-    } catch (error) {
-        next(error);
-    }
-});
-
-router.post('/product/:id/review/:reviewId/delete', async (req, res, next) => {
-    try {
-        const deleted = await deleteReview(req.params.id, req.params.reviewId);
-        if (!deleted) {
-            return res.status(404).render('message', {
-                messageTitle: 'Reseña no encontrada',
-                message: 'No se encontró el producto o la reseña solicitada.',
-                link: '/',
-                buttonText: 'Volver al catálogo',
-            });
-        }
-        res.render('message', {
-            messageTitle: 'Reseña borrada',
-            message: 'La reseña se ha borrado correctamente.',
-            link: `/product/${req.params.id}`,
-            buttonText: 'Volver al producto',
-        });
-    } catch (error) {
-        next(error);
-    }
-});
-
-router.post('/product/:id/review/new', async (req, res, next) => {
-    try {
-        const product = await getProduct(req.params.id);
-        if (!product) {
-            return res.status(404).render('message', {
-                messageTitle: 'Producto no encontrado',
-                message: 'No se encontró el producto solicitado.',
-                link: '/',
-                buttonText: 'Volver al catálogo',
-            });
-        }
-
-        const reviewInput = getReviewFromBody(req.body);
-        const errors = validateReview(reviewInput);
-        if (errors.length > 0) {
-            return res.status(400).render('message', {
-                messageTitle: 'Error de validación',
-                message: errors.join(' '),
-                link: `/product/${req.params.id}#review-form`,
-                buttonText: 'Volver al formulario',
-            });
-        }
-
-        const savedReview = await addReview(req.params.id, {
-            ...reviewInput,
-            rating: Number(reviewInput.rating),
-        });
-        if (!savedReview) {
-            return res.status(404).render('message', {
-                messageTitle: 'Producto no encontrado',
-                message: 'No se encontró el producto solicitado.',
-                link: '/',
-                buttonText: 'Volver al catálogo',
-            });
-        }
-        res.render('message', {
-            messageTitle: 'Reseña guardada',
-            message: 'La reseña se ha guardado correctamente.',
-            link: `/product/${req.params.id}`,
-            buttonText: 'Volver al producto',
         });
     } catch (error) {
         next(error);
