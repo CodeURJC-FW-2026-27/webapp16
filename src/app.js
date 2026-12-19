@@ -3,6 +3,7 @@ import mustacheExpress from 'mustache-express';
 import { connectDatabase } from './database.js';
 import { loadInitialData } from './load_data.js';
 import router from './router.js';
+import detailRouter from './detail-routes.js';
 import { UPLOADS_FOLDER } from './upload.js';
 
 const app = express();
@@ -16,6 +17,7 @@ app.use(express.static('./public'));
 app.use('/uploads', express.static(UPLOADS_FOLDER));
 
 app.use('/', router);
+app.use('/', detailRouter);
 
 async function startServer() {
     try {
