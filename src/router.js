@@ -172,9 +172,8 @@ router.get('/product/:id', async (req, res, next) => {
             today: getToday(),
             review,
             ratingOptions: getRatingOptions(review.rating),
-            formTitle: 'Crear una reseña',
-            formAction: `/product/${product._id}/review/new#review-form`,
             submitText: 'Crear reseña',
+            editForm: { submitText: 'Guardar cambios' },
         });
     } catch (error) {
         next(error);

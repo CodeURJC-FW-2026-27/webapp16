@@ -182,25 +182,29 @@ function validateComment(comment) {
     return null;
 }
 
-// Returns an array of validation messages to preserve the existing server responses.
+// Returns an object that maps every invalid field to its error message ({} if valid).
 export function validateReview(review) {
-    const messages = [];
-    const authorError = validateAuthor(review.author);
-    const dateError = validateDate(review.date);
-    const ratingError = validateRating(review.rating);
-    const commentError = validateComment(review.comment);
+    const errors = {};
 
+    const authorError = validateAuthor(review.author);
     if (authorError !== null) {
-        messages.push(authorError);
+        errors.author = authorError;
     }
+
+    const dateError = validateDate(review.date);
     if (dateError !== null) {
-        messages.push(dateError);
+        errors.date = dateError;
     }
+
+    const ratingError = validateRating(review.rating);
     if (ratingError !== null) {
-        messages.push(ratingError);
+        errors.rating = ratingError;
     }
+
+    const commentError = validateComment(review.comment);
     if (commentError !== null) {
-        messages.push(commentError);
+        errors.comment = commentError;
     }
-    return messages;
+
+    return errors;
 }
