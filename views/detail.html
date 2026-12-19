@@ -26,9 +26,7 @@
                         </dd>
                     </dl>
                     <div class="d-flex flex-wrap gap-2">
-                        <form method="post" action="/product/{{product._id}}/delete">
-                            <button class="btn btn-outline-danger" type="submit">Borrar</button>
-                        </form>
+                        <button class="btn btn-outline-danger" type="button" id="delete-product-button" data-product-id="{{product._id}}" data-product-name="{{product.product}}">Borrar</button>
                         <a class="btn btn-outline-dark" href="/product/{{product._id}}/edit">Editar</a>
                         <a class="btn btn-dark" href="/">Volver a la página principal</a>
                     </div>
@@ -37,33 +35,21 @@
         </section>
         <section class="mt-5" aria-labelledby="reviews-title">
             <h2 class="fw-bolder mb-3" id="reviews-title">Reseñas del producto</h2>
-            <div class="row g-4">
+            <div class="row g-4" id="reviews-list" data-product-id="{{product._id}}">
                 {{#product.reviews}}
-                <div class="col-md-6">
-                    <article class="card h-100">
-                        <div class="card-body p-4">
-                            <div class="review-header">
-                                <img class="review-avatar" src="https://ui-avatars.com/api/?name={{author}}&background=E6E1D8&color=2C2C2C&size=200" alt="Avatar genérico de {{author}}" />
-                                <h3 class="h5 fw-bolder review-user">{{author}}</h3>
-                            </div>
-                            <p class="mb-2">Fecha: <time datetime="{{date}}">{{date}}</time></p>
-                            <p class="mb-2">Puntuación: <strong>{{rating}} de 5</strong></p>
-                            <p class="mb-0">{{comment}}</p>
-                        </div>
-                        <div class="card-footer p-4 pt-0 border-top-0 bg-transparent d-flex gap-2">
-                            <a class="btn btn-outline-dark" href="/product/{{product._id}}/review/{{_id}}/edit">Editar</a>
-                            <form method="post" action="/product/{{product._id}}/review/{{_id}}/delete">
-                                <button class="btn btn-outline-danger" type="submit">Borrar</button>
-                            </form>
-                        </div>
-                    </article>
-                </div>
-                {{/product.reviews}}
-                {{^product.reviews}}
-                <p>Todavía no hay reseñas.</p>
+                {{> partials/review_card }}
                 {{/product.reviews}}
             </div>
+            <p class="text-muted d-none" id="no-reviews-message">Todavía no hay reseñas.</p>
         </section>
-        {{> partials/review_form }}
+        <section class="mt-5" id="review-form" aria-labelledby="review-form-title">
+            <h2 class="fw-bolder mb-4" id="review-form-title">Crear una reseña</h2>
+            {{> partials/review_form }}
+        </section>
+        <template id="review-edit-template">
+            {{#editForm}}{{> partials/review_form }}{{/editForm}}
+        </template>
     </main>
+<script src="/js/form-helpers.js"></script>
+<script src="/js/product-detail.js"></script>
 {{> partials/footer }}

@@ -1,17 +1,19 @@
 <section class="mt-5" id="review-form" aria-labelledby="review-form-title">
     <h2 class="fw-bolder mb-4" id="review-form-title">{{formTitle}}</h2>
-    <form method="post" action="{{formAction}}">
+    <form class="review-form" novalidate>
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="form-label" for="review-author">Usuario</label>
-                <div class="input-group">
+                <div class="input-group has-validation">
                     <span class="input-group-text">@</span>
-                    <input class="form-control" id="review-author" name="author" type="text" placeholder="usuario" maxlength="50" pattern="\S(?:[\s\S]*\S)?" title="El usuario no puede tener espacios al principio o al final." value="{{review.author}}" required />
+                    <input class="form-control" id="review-author" name="author" type="text" placeholder="usuario" maxlength="50" pattern="\S(?:[\s\S]*\S)?" value="{{review.author}}" required />
+                    <div class="invalid-feedback" data-feedback-for="author" data-error-required="El usuario es obligatorio." data-error-pattern="El usuario no puede tener espacios al principio o al final."></div>
                 </div>
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="review-date">Fecha</label>
                 <input class="form-control" id="review-date" name="date" type="date" min="2018-01-01" max="{{today}}" value="{{review.date}}" required />
+                <div class="invalid-feedback" data-feedback-for="date" data-error-required="La fecha es obligatoria." data-error-bad-input="La fecha no es válida." data-error-range-underflow="La fecha no puede ser anterior al 1 de enero de 2018." data-error-range-overflow="La fecha no puede ser posterior a hoy."></div>
             </div>
             <div class="col-md-6">
                 <label class="form-label">Puntuación</label>
@@ -21,16 +23,16 @@
                     <label for="rating-{{value}}">{{value}}</label>
                     {{/ratingOptions}}
                 </div>
+                <div class="invalid-feedback" data-feedback-for="rating" data-error-required="Selecciona una puntuación del 1 al 5."></div>
             </div>
             <div class="col-12">
                 <label class="form-label" for="review-comment">Escriba su reseña</label>
-                <textarea class="form-control" id="review-comment" name="comment" rows="4" minlength="10" maxlength="200" title="El comentario no puede estar vacío." required>{{review.comment}}</textarea>
+                <textarea class="form-control" id="review-comment" name="comment" rows="4" minlength="10" maxlength="200" data-reject-blank required>{{review.comment}}</textarea>
+                <div class="invalid-feedback" data-feedback-for="comment" data-error-required="El comentario es obligatorio." data-error-too-short="El comentario debe tener entre 10 y 200 caracteres." data-error-too-long="El comentario debe tener entre 10 y 200 caracteres." data-error-custom="El comentario no puede estar vacío."></div>
             </div>
             <div class="col-12 d-flex gap-2">
                 <button class="btn btn-dark" type="submit">{{submitText}}</button>
-                {{#cancelLink}}
-                <a class="btn btn-outline-dark" href="{{cancelLink}}">Cancelar</a>
-                {{/cancelLink}}
+                <button class="btn btn-outline-dark d-none" type="button" data-action="cancel-edit">Cancelar</button>
             </div>
         </div>
     </form>

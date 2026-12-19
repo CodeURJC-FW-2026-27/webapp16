@@ -1,0 +1,17 @@
+<div class="col-md-6 review-item" data-review-id="{{_id}}" data-author="{{author}}" data-date="{{date}}" data-rating="{{rating}}" data-comment="{{comment}}">
+    <article class="card h-100">
+        <div class="card-body p-4 review-content">
+            <div class="review-header">
+                <img class="review-avatar" src="https://ui-avatars.com/api/?name={{author}}&background=E6E1D8&color=2C2C2C&size=200" alt="Avatar genérico de {{author}}" />
+                <h3 class="h5 fw-bolder review-user">{{author}}</h3>
+            </div>
+            <p class="mb-2">Fecha: <time datetime="{{date}}">{{date}}</time></p>
+            <p class="mb-2">Puntuación: <strong>{{rating}} de 5</strong></p>
+            <p class="mb-0">{{comment}}</p>
+        </div>
+        <div class="card-footer p-4 pt-0 border-top-0 bg-transparent d-flex gap-2 review-actions">
+            <button class="btn btn-outline-dark" type="button" data-action="edit-review">Editar</button>
+            <button class="btn btn-outline-danger" type="button" data-action="delete-review">Borrar</button>
+        </div>
+    </article>
+</div>
