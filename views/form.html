@@ -2,40 +2,45 @@
 
 <main class="new-product">
     <div class="container">
-        <form action="{{formAction}}" method="post" enctype="multipart/form-data">
+        <form id="product-form" class="needs-validation" action="{{formAction}}" method="post" enctype="multipart/form-data" novalidate>
             <section class="new-product-card" aria-labelledby="product-form-title">
                 <h2 id="product-form-title">{{formTitle}}</h2>
                 <div class="new-product-field">
                     <label class="form-label" for="product-name">Nombre del producto</label>
-                    <input class="form-control" id="product-name" name="product" value="{{product.product}}" maxlength="80" pattern="[A-ZÁÉÍÓÚÜÑ].*" title="El nombre debe comenzar con una letra mayúscula" required />
+                    <input class="form-control" id="product-name" name="product" value="{{product.product}}" maxlength="80" pattern="[A-ZÁÉÍÓÚÜÑ].*" aria-describedby="product-name-feedback" required />
+                    <div class="invalid-feedback" id="product-name-feedback">Introduce un nombre que comience con mayúscula y tenga como máximo 80 caracteres.</div>
                 </div>
                 <div class="new-product-field">
                     <label class="form-label" for="price">Precio</label>
-                    <input class="form-control" id="price" name="price" type="number" value="{{product.price}}" min="0" max="100000" step="0.01" required />
+                    <input class="form-control" id="price" name="price" type="number" value="{{product.price}}" min="0" max="100000" step="0.01" aria-describedby="price-feedback" required />
+                    <div class="invalid-feedback" id="price-feedback">Introduce un precio entre 0 y 100000, con un máximo de dos decimales.</div>
                 </div>
                 <div class="new-product-field">
                     <label class="form-label" for="product-gender">Género</label>
-                    <select class="form-select" id="product-gender" name="gender" required>
+                    <select class="form-select" id="product-gender" name="gender" aria-describedby="product-gender-feedback" required>
                         <option value="">Selecciona un género</option>
                         {{#genderOptions}}
                         <option value="{{value}}" {{#selected}}selected{{/selected}}>{{value}}</option>
                         {{/genderOptions}}
                     </select>
+                    <div class="invalid-feedback" id="product-gender-feedback">Selecciona el género del producto.</div>
                 </div>
                 <div class="new-product-field">
                     <label class="form-label" for="product-type">Tipo de producto</label>
-                    <select class="form-select" id="product-type" name="productType" required>
+                    <select class="form-select" id="product-type" name="productType" aria-describedby="product-type-feedback" required>
                         <option value="">Selecciona un tipo de producto</option>
                         {{#typeOptions}}
                         <option value="{{value}}" {{#selected}}selected{{/selected}}>{{value}}</option>
                         {{/typeOptions}}
                     </select>
+                    <div class="invalid-feedback" id="product-type-feedback">Selecciona el tipo de producto.</div>
                 </div>
                 <div class="new-product-field">
                     <label class="form-label" for="colour">Color</label>
-                    <input class="form-control" id="colour" name="colour" value="{{product.colour}}" maxlength="80" required />
+                    <input class="form-control" id="colour" name="colour" value="{{product.colour}}" maxlength="80" aria-describedby="colour-feedback" required />
+                    <div class="invalid-feedback" id="colour-feedback">Introduce un color de hasta 80 caracteres.</div>
                 </div>
-                <fieldset class="new-product-field">
+                <fieldset class="new-product-field" aria-describedby="sizes-feedback">
                     <legend class="form-label fs-6">Tallas disponibles</legend>
                     <p class="form-text">Selecciona al menos una talla.</p>
                     <div class="d-flex flex-wrap gap-3">
@@ -46,14 +51,17 @@
                         </div>
                         {{/sizeOptions}}
                     </div>
+                    <div class="invalid-feedback" id="sizes-feedback">Selecciona al menos una talla disponible.</div>
                 </fieldset>
                 <div class="new-product-field">
                     <label class="form-label" for="comment">Descripción</label>
-                    <textarea class="form-control" id="comment" name="comment" rows="4" minlength="10" maxlength="1000" required>{{product.comment}}</textarea>
+                    <textarea class="form-control" id="comment" name="comment" rows="4" minlength="10" maxlength="1000" aria-describedby="comment-feedback" required>{{product.comment}}</textarea>
+                    <div class="invalid-feedback" id="comment-feedback">Introduce una descripción de entre 10 y 1000 caracteres.</div>
                 </div>
                 <div class="new-product-field">
                     <label class="form-label" for="materials">Materiales</label>
-                    <textarea class="form-control" id="materials" name="materials" rows="3" maxlength="1000" required>{{product.materials}}</textarea>
+                    <textarea class="form-control" id="materials" name="materials" rows="3" maxlength="1000" aria-describedby="materials-feedback" required>{{product.materials}}</textarea>
+                    <div class="invalid-feedback" id="materials-feedback">Introduce los materiales utilizados, con un máximo de 1000 caracteres.</div>
                 </div>
                 <div class="new-product-field">
                     <label class="form-label" for="image">Imagen del producto</label>
@@ -78,7 +86,7 @@
                             </div>
                             <p class="image-preview-help">o arrastra otra imagen aquí</p>
                         </div>
-                        <input class="visually-hidden" id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" {{#imageRequired}}required{{/imageRequired}} />
+                        <input class="visually-hidden" id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="image-feedback" {{#imageRequired}}required{{/imageRequired}} />
                     </div>
                     <div class="invalid-feedback" id="image-feedback"></div>
                     <input type="hidden" name="removeImage" id="remove-image" value="false" />
@@ -93,4 +101,5 @@
 </main>
 
 <script type="module" src="/js/image-uploader.js"></script>
+<script type="module" src="/js/product-form.js"></script>
 {{> partials/footer }}
