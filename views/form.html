@@ -6,7 +6,6 @@
             <input id="product-id" type="hidden" value="{{product._id}}" />
             <section class="new-product-card" aria-labelledby="product-form-title">
                 <h2 id="product-form-title">{{formTitle}}</h2>
-                <div id="product-save-feedback" class="alert alert-danger d-none" role="alert"></div>
                 <div class="new-product-field">
                     <label class="form-label" for="product-name">Nombre del producto</label>
                     <input class="form-control" id="product-name" name="product" value="{{product.product}}" maxlength="80" pattern="[A-ZÁÉÍÓÚÜÑ].*" aria-describedby="product-name-feedback" required />
@@ -96,7 +95,7 @@
                 </div>
                 <div class="new-product-actions">
                     <a class="btn btn-outline-danger" href="{{cancelLink}}">Cancelar</a>
-                    <button class="btn btn-save" type="submit">Guardar</button>
+                    <button id="product-save-button" class="btn btn-save" type="submit" aria-live="polite">Guardar</button>
                 </div>
             </section>
         </form>

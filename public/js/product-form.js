@@ -150,16 +150,11 @@ async function checkProductName() {
     return message === '';
 }
 
-function showProductSaveError(message) {
-    const feedback = document.getElementById('product-save-feedback');
-    feedback.textContent = message;
-    feedback.classList.remove('d-none');
+function showProductSaveError(messages) {
+    showErrorModal('No se ha podido guardar el producto', messages);
 }
 
 async function submitProductForm(form) {
-    const feedback = document.getElementById('product-save-feedback');
-    feedback.textContent = '';
-    feedback.classList.add('d-none');
     try {
         // Do not set Content-Type: the browser adds the multipart boundary.
         const response = await fetch(form.action, {
@@ -169,11 +164,11 @@ async function submitProductForm(form) {
         });
         const result = await response.json();
         if (!response.ok || result.success !== true) {
-            let message = result.message || 'No se ha podido guardar el producto.';
+            let messages = result.message || 'No se ha podido guardar el producto.';
             if (Array.isArray(result.errors) && result.errors.length > 0) {
-                message = result.errors.join(' ');
+                messages = result.errors;
             }
-            showProductSaveError(message);
+            showProductSaveError(messages);
             return false;
         }
         if (typeof result.redirectUrl !== 'string' || !result.redirectUrl) {
@@ -193,6 +188,8 @@ const productForm = document.getElementById('product-form');
 if (productForm) {
     let validationStarted = false;
     let checkingSubmission = false;
+    const saveButton = document.getElementById('product-save-button');
+    const saveButtonText = saveButton.textContent;
 
     productForm.addEventListener('submit', async function (event) {
         event.preventDefault();
@@ -207,6 +204,8 @@ if (productForm) {
         if (!validFields || !validHtml) return;
 
         checkingSubmission = true;
+        setButtonLoading(saveButton, true, 'Guardando…');
+        productForm.setAttribute('aria-busy', 'true');
         try {
             const available = await checkProductName();
             if (available && validateProductFields() && productForm.checkValidity()) {
@@ -214,6 +213,8 @@ if (productForm) {
             }
         } finally {
             checkingSubmission = false;
+            setButtonLoading(saveButton, false, saveButtonText);
+            productForm.setAttribute('aria-busy', 'false');
         }
     });
 
