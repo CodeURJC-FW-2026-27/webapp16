@@ -150,6 +150,44 @@ async function checkProductName() {
     return message === '';
 }
 
+function showProductSaveError(message) {
+    const feedback = document.getElementById('product-save-feedback');
+    feedback.textContent = message;
+    feedback.classList.remove('d-none');
+}
+
+async function submitProductForm(form) {
+    const feedback = document.getElementById('product-save-feedback');
+    feedback.textContent = '';
+    feedback.classList.add('d-none');
+    try {
+        // Do not set Content-Type: the browser adds the multipart boundary.
+        const response = await fetch(form.action, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(form),
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) {
+            let message = result.message || 'No se ha podido guardar el producto.';
+            if (Array.isArray(result.errors) && result.errors.length > 0) {
+                message = result.errors.join(' ');
+            }
+            showProductSaveError(message);
+            return false;
+        }
+        if (typeof result.redirectUrl !== 'string' || !result.redirectUrl) {
+            showProductSaveError('El servidor no ha indicado la página del producto guardado.');
+            return false;
+        }
+        window.location.href = result.redirectUrl;
+        return true;
+    } catch (error) {
+        showProductSaveError('No se ha podido completar el envío. Comprueba la conexión e inténtalo de nuevo.');
+        return false;
+    }
+}
+
 const productForm = document.getElementById('product-form');
 
 if (productForm) {
@@ -169,12 +207,14 @@ if (productForm) {
         if (!validFields || !validHtml) return;
 
         checkingSubmission = true;
-        const available = await checkProductName();
-        if (available && validateProductFields() && productForm.checkValidity()) {
-            // Traditional submission remains until the AJAX save step.
-            productForm.submit();
+        try {
+            const available = await checkProductName();
+            if (available && validateProductFields() && productForm.checkValidity()) {
+                await submitProductForm(productForm);
+            }
+        } finally {
+            checkingSubmission = false;
         }
-        checkingSubmission = false;
     });
 
     productForm.addEventListener('input', function () {

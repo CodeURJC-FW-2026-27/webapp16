@@ -47,10 +47,22 @@ function getProductFormData(product = {}) {
     };
 }
 
+function sendProductMessage(req, res, status, data) {
+    if (req.accepts(['html', 'json']) === 'json') {
+        return res.status(status).json({
+            success: status < 400,
+            message: data.message,
+            errors: data.errors || [],
+            redirectUrl: status < 400 ? data.link : null,
+        });
+    }
+    return res.status(status).render('message', data);
+}
+
 function receiveProductImage(req, res, next) {
     upload.single('image')(req, res, error => {
         if (error) {
-            return res.status(400).render('message', {
+            return sendProductMessage(req, res, 400, {
                 messageTitle: 'No se ha podido subir la imagen',
                 message: error.code === 'LIMIT_FILE_SIZE'
                     ? 'La imagen no puede superar los 5 MB.'
@@ -81,7 +93,7 @@ async function saveProduct(req, res, next) {
         const existingProduct = editing ? await getProduct(req.params.id) : null;
         if (editing && !existingProduct) {
             await cleanupUploadedFile(req.file);
-            return res.status(404).render('message', {
+            return sendProductMessage(req, res, 404, {
                 messageTitle: 'Producto no encontrado',
                 message: 'El producto que intentas editar no existe.',
                 link: '/',
@@ -105,7 +117,7 @@ async function saveProduct(req, res, next) {
         }
         if (errors.length > 0) {
             await cleanupUploadedFile(req.file);
-            return res.status(400).render('message', {
+            return sendProductMessage(req, res, 400, {
                 messageTitle: editing ? 'No se ha podido editar el producto' : 'No se ha podido crear el producto',
                 message: 'Corrige los siguientes datos en el formulario.',
                 hasErrors: true,
@@ -129,7 +141,7 @@ async function saveProduct(req, res, next) {
             const updated = await updateProduct(req.params.id, product);
             if (!updated) {
                 await cleanupUploadedFile(req.file);
-                return res.status(404).render('message', {
+                return sendProductMessage(req, res, 404, {
                     messageTitle: 'Producto no encontrado',
                     message: 'El producto ya no existe.',
                     link: '/',
@@ -144,7 +156,7 @@ async function saveProduct(req, res, next) {
         if (editing && (req.file || removeExistingImage)) {
             await deleteImageFile(existingProduct.image);
         }
-        res.render('message', {
+        return sendProductMessage(req, res, 200, {
             messageTitle: editing ? 'Producto actualizado' : 'Producto creado',
             message: editing ? 'Los cambios se han guardado correctamente.' : 'El producto se ha guardado correctamente.',
             link: `/product/${id}`,
@@ -153,6 +165,14 @@ async function saveProduct(req, res, next) {
     } catch (error) {
         if (!saved && req.file) {
             await cleanupUploadedFile(req.file);
+        }
+        if (req.accepts(['html', 'json']) === 'json') {
+            console.error(error);
+            return res.status(500).json({
+                success: false,
+                message: 'No se ha podido guardar el producto. Inténtalo de nuevo.',
+                errors: [],
+            });
         }
         next(error);
     }
