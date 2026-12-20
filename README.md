@@ -351,7 +351,23 @@ He implementado la creación, edición y borrado de productos, junto con la subi
 
 #### Sergio
 
-_Pendiente de completar._
+He implementado la gestión de reseñas mediante AJAX, incluyendo su creación, edición en línea y borrado sin recargar la página. He añadido rutas JSON para estas operaciones y para borrar productos, separando las rutas de detalle y reseñas del router principal. También he refactorizado las validaciones de reseñas en un módulo propio, con comprobaciones de usuario, fecha, puntuación y comentario, y he preparado plantillas reutilizables para mostrar las reseñas y renderizar los cambios en el navegador.
+
+**Cinco commits más significativos**
+
+1. [Implementar CRUD AJAX y edición inline de reseñas](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/5002b3c3ef514201ccc3d41d0d3a298ddc572394)
+2. [Crear rutas JSON para el detalle y las reseñas](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/4bf7b7e1a93478a421e4217f2e2c327cca4e809f)
+3. [Separar rutas de detalle y reseñas del router principal](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/74e610fc6b41ed8751bedf3f1210ce234a4291dc)
+4. [Crear plantillas reutilizables de detalle y reseñas](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/3cb51fc251a061a041e04fc5f25bae1627f5b453)
+5. [Refactorizar validaciones y configuración de reseñas](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/f6cb1fed1441b1a72b68c7dd2dab66d6e97f9628)
+
+**Cinco archivos con mayor participación**
+
+1. [public/js/product-detail.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/public/js/product-detail.js): operaciones AJAX para borrar productos y crear, editar y eliminar reseñas, incluida la edición en línea.
+2. [public/js/form-helpers.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/public/js/form-helpers.js): envío asíncrono de formularios, validación en cliente y presentación de errores.
+3. [src/detail-routes.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/src/detail-routes.js): rutas JSON para las operaciones sobre productos y reseñas, con validación en el servidor.
+4. [src/review-validation.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/src/review-validation.js): validaciones y preparación de los datos de las reseñas.
+5. [views/detail.html](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/views/detail.html): vista dinámica del detalle, con la lista de reseñas y las plantillas necesarias para crearlas y editarlas.
 
 #### Alejandro Delgado Merino
 
