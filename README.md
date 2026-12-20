@@ -349,7 +349,7 @@ He implementado la creación, edición y borrado de productos, junto con la subi
 
 ### Participación de los integrantes
 
-#### Sergio
+#### Sergio Fernández González
 
 He implementado la gestión de reseñas mediante AJAX, incluyendo su creación, edición en línea y borrado sin recargar la página. He añadido rutas JSON para estas operaciones y para borrar productos, separando las rutas de detalle y reseñas del router principal. También he refactorizado las validaciones de reseñas en un módulo propio, con comprobaciones de usuario, fecha, puntuación y comentario, y he preparado plantillas reutilizables para mostrar las reseñas y renderizar los cambios en el navegador.
 
