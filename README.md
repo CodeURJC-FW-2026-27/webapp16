@@ -571,4 +571,20 @@ He implementado la zona de arrastrar y soltar junto con el selector estándar de
 
 #### Ismael Sakhisada
 
-_Pendiente de completar._
+He implementado la infraestructura común de la interfaz de usuario para la Práctica 3 y el scroll infinito del catálogo en la página principal. He creado el modal común de Bootstrap y las utilidades compartidas (`public/js/utils.js`) para mostrar mensajes de error y el indicador de carga (*spinner*) en las operaciones AJAX. También he sustituido la paginación manual por scroll infinito mediante fragmentos HTML, creando la ruta `/products/load` en el router, el parcial de tarjetas de producto y el script del cliente (`public/js/catalog.js`), además de eliminar el código sobrante de la paginación antigua. Por último, he ampliado los datos de ejemplo con 9 productos adicionales para completar 3 páginas (18 productos en total) y poder comprobar correctamente el funcionamiento del scroll infinito.
+
+**Cinco commits más significativos**
+
+1. [Creación del modal de aviso HTML](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/0d510e7)
+2. [Adición de utilidades para modales y spinners](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/47128f5)
+3. [Adición de 9 productos más de ejemplo](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/c1bc16b)
+4. [Implementación del scroll infinito con fragmentos HTML](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/cc012da)
+5. [Eliminación de código sobrante de la paginación antigua](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/796592c)
+
+**Cinco archivos con mayor participación**
+
+1. [public/js/catalog.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/public/js/catalog.js): lógica del cliente para detectar el scroll, solicitar nuevas páginas mediante AJAX (`/products/load`), mostrar el *spinner* y gestionar errores con el modal común.
+2. [public/js/utils.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/public/js/utils.js): utilidades compartidas (`setButtonLoading`, `showErrorModal`, etc.) reutilizadas en el resto de la aplicación.
+3. [src/router.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/src/router.js): ruta `/products/load` para devolver fragmentos HTML paginados y limpieza de las variables antiguas de paginación en la ruta principal.
+4. [views/index.html](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/views/index.html): adaptación del catálogo para integrar el scroll infinito y el indicador de carga.
+5. [views/partials/product_cards.html](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/views/partials/product_cards.html): plantilla parcial reutilizada para renderizar los bloques de tarjetas de producto que se cargan dinámicamente.
