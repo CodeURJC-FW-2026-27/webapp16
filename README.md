@@ -347,6 +347,166 @@ He implementado la creación, edición y borrado de productos, junto con la subi
 
 ## Práctica 3
 
+### Instrucciones de ejecución
+
+#### Requisitos y versiones utilizadas
+
+Se mantienen los requisitos de la Práctica 2. Las versiones utilizadas en el proyecto son:
+
+- Node.js 26.13.1.
+- npm 11.20.0.
+- MongoDB Community Server 9.0.4.
+- Git para descargar el repositorio.
+
+Las dependencias se declaran en `package.json` y sus versiones resueltas se registran en `package-lock.json`. El paquete `mongodb` de Node.js es el controlador para conectar con MongoDB; su número de versión no tiene que coincidir con el del servidor de base de datos.
+
+Se necesita un navegador moderno con JavaScript activado para las funcionalidades AJAX. También se necesita conexión a Internet para cargar Bootstrap y Bootstrap Icons desde sus CDN.
+
+#### Descargar el proyecto e instalar las dependencias
+
+```bash
+git clone https://github.com/CodeURJC-FW-2026-27/webapp16.git
+cd webapp16
+npm install
+```
+
+Si ya se dispone del proyecto actualizado, basta con ejecutar `npm install` desde su carpeta raíz.
+
+#### Iniciar MongoDB
+
+El servicio de MongoDB debe estar iniciado antes de ejecutar la aplicación. La conexión se configura en `src/database.js`:
+
+```text
+mongodb://localhost:27017
+```
+
+La aplicación utiliza la base de datos `bull-and-pear` y la colección `products`. Las reseñas se guardan dentro de cada producto.
+
+#### Ejecutar la aplicación
+
+Desde la carpeta raíz del proyecto:
+
+```bash
+npm start
+```
+
+Mantener abierta esa terminal y acceder desde el navegador a:
+
+```text
+http://localhost:3000/
+```
+
+Para trabajar con reinicio automático del servidor al modificar archivos JavaScript, HTML o CSS, se puede utilizar este comando en lugar de `npm start`:
+
+```bash
+npm run watch
+```
+
+La aplicación debe abrirse a través del servidor de Express para que funcionen las consultas AJAX y MongoDB.
+
+#### Datos e imágenes de ejemplo
+
+En cada arranque, la aplicación crea `uploads/` si es necesario y copia allí las imágenes de `data/images/`. Si la colección `products` está vacía, carga los **18 productos de ejemplo** y sus reseñas desde `data/products.json`.
+
+Si la colección ya contiene productos, se conservan sus datos y no se vuelve a importar el JSON. Por tanto, una base de datos utilizada en la Práctica 2 puede seguir teniendo nueve productos: actualizar el archivo de ejemplo no incorpora automáticamente los nuevos registros a una colección existente.
+
+Los productos y las reseñas permanecen en MongoDB después de reiniciar la aplicación. Las imágenes subidas se guardan en `uploads/`. Las carpetas `node_modules/` y `uploads/` no se incluyen en el repositorio; se generan durante la instalación y la ejecución.
+
+#### Detener la aplicación
+
+Pulsar `Ctrl + C` en la terminal donde se está ejecutando el servidor.
+
+### Descripción de los archivos
+
+Esta descripción actualiza la de la Práctica 2 con los módulos, vistas y comportamientos de la Práctica 3.
+
+#### Código del servidor (`src/`)
+
+[src/app.js](src/app.js): Configura Express y Mustache, sirve los archivos de `public/` y las imágenes de `uploads/`, registra ambos routers, conecta con MongoDB e inicia la aplicación en el puerto 3000.
+
+[src/database.js](src/database.js): Gestiona MongoDB y las operaciones de productos y reseñas. Incluye la búsqueda por nombre, el filtrado por género, la paginación de seis productos y la comprobación de nombres duplicados excluyendo el producto editado.
+
+[src/router.js](src/router.js): Renderiza el catálogo, el detalle y el formulario de productos. Atiende la comprobación AJAX del nombre y la creación y edición con imagen, validaciones y respuestas JSON. También devuelve las tarjetas HTML solicitadas por el scroll infinito.
+
+[src/detail-routes.js](src/detail-routes.js): Define las rutas JSON para borrar productos y crear, editar y borrar reseñas. Devuelve las tarjetas de reseña renderizadas para actualizar la página mediante AJAX.
+
+[src/product-validation.js](src/product-validation.js): Valida los productos en el servidor: nombre obligatorio, único y con mayúscula inicial; precio, género, tipo, color, tallas, descripción y materiales.
+
+[src/review-validation.js](src/review-validation.js): Recoge y valida usuario, fecha, puntuación y comentario de las reseñas. También prepara la fecha actual y las opciones de puntuación de los formularios.
+
+[src/upload.js](src/upload.js): Configura Multer para recibir una imagen por producto, guardarla en `uploads/`, comprobar su tipo declarado y limitar su tamaño a 5 MB.
+
+[src/image-files.js](src/image-files.js): Construye las rutas públicas de las imágenes y elimina sus archivos de `uploads/` al sustituirlos, quitarlos o borrar un producto.
+
+[src/load_data.js](src/load_data.js): Copia las imágenes de ejemplo en cada arranque. Cuando la colección está vacía, importa los productos y sus reseñas y convierte los identificadores de reseñas a `ObjectId`.
+
+
+#### JavaScript del navegador (`public/js/`)
+
+[public/js/catalog.js](public/js/catalog.js): Detecta cuándo se alcanza el final del catálogo, solicita la siguiente página y añade sus tarjetas sin recargar. Mantiene la búsqueda y la categoría, muestra el spinner y permite reintentar después de un error.
+
+[public/js/product-form.js](public/js/product-form.js): Valida los campos del producto con JavaScript y Bootstrap, comprueba los nombres duplicados en tiempo real y comparte el envío AJAX de creación y edición mediante `fetch` y `FormData`. Gestiona el spinner, los errores y la redirección al detalle.
+
+[public/js/image-uploader.js](public/js/image-uploader.js): Gestiona la selección de archivos y el arrastre de imágenes, valida su tipo y tamaño y muestra la vista previa. Permite cambiar o quitar la imagen y prepara `removeImage` al editar.
+
+[public/js/product-detail.js](public/js/product-detail.js): Gestiona el borrado de productos y la creación, edición en línea y eliminación de reseñas mediante AJAX. Actualiza la lista, limpia el formulario de creación y muestra las confirmaciones de borrado.
+
+[public/js/form-helpers.js](public/js/form-helpers.js): Contiene las funciones utilizadas por los formularios de reseñas para validar campos, mostrar errores debajo de ellos, enviar peticiones AJAX y tratar las respuestas del servidor.
+
+[public/js/utils.js](public/js/utils.js): Proporciona las funciones comunes de los modales Bootstrap de error y confirmación y de los indicadores de carga, incluido el spinner del botón de envío.
+
+
+#### Vistas Mustache (`views/`)
+
+[views/index.html](views/index.html): Muestra las primeras tarjetas del catálogo, los resultados de búsqueda y categoría y los datos necesarios para continuar el scroll infinito. Incluye su indicador de carga.
+
+[views/detail.html](views/detail.html): Muestra el producto, su imagen o el marcador «Sin imagen», sus acciones y las reseñas. Incluye el formulario de creación y la plantilla que JavaScript utiliza para editar reseñas en línea.
+
+[views/form.html](views/form.html): Formulario compartido para crear y editar productos, con mensajes Bootstrap bajo los campos, zona de imagen, vista previa y botón de guardado AJAX.
+
+[views/edit_review.html](views/edit_review.html): Conserva la vista independiente que utiliza el formulario parcial de reseñas. En la Práctica 3, la edición habitual se realiza en línea desde el detalle mediante JavaScript.
+
+[views/message.html](views/message.html): Vista común para las confirmaciones y errores de las rutas que renderizan una página HTML. Los errores de las operaciones AJAX se muestran en el modal común.
+
+
+#### Plantillas parciales (`views/partials/`)
+
+[views/partials/header.html](views/partials/header.html): Define el inicio del documento, los estilos, la cabecera y la navegación compartida con búsqueda, categorías y enlace para crear productos.
+
+[views/partials/footer.html](views/partials/footer.html): Incluye el pie de página, el modal común, Bootstrap JavaScript y las funciones de `utils.js`. Cierra el documento HTML.
+
+[views/partials/modal.html](views/partials/modal.html): Define el modal Bootstrap reutilizable para errores y confirmaciones, con título, contenido y botones configurados desde JavaScript.
+
+[views/partials/product_cards.html](views/partials/product_cards.html): Genera las tarjetas de productos tanto en la carga inicial como en las peticiones del scroll infinito.
+
+[views/partials/review_card.html](views/partials/review_card.html): Genera una tarjeta de reseña con sus datos y botones de edición y borrado. Se reutiliza al renderizar el detalle y al crear o editar reseñas mediante AJAX.
+
+[views/partials/review_form.html](views/partials/review_form.html): Define el formulario reutilizable de reseñas con usuario, fecha, puntuación y comentario, mensajes de validación y botones de envío y cancelación.
+
+
+#### Estilos, datos y configuración
+
+[public/css/styles.css](public/css/styles.css): Estilos generales y base Bootstrap de la aplicación.
+
+[public/css/product-form.css](public/css/product-form.css): Estilos del formulario de producto, la zona de arrastre, la vista previa y sus acciones.
+
+[public/css/product-detail.css](public/css/product-detail.css): Estilos del detalle de producto, las tallas y las puntuaciones de reseñas.
+
+[public/css/product-images.css](public/css/product-images.css): Define la proporción utilizada por los marcadores de productos sin imagen.
+
+[data/products.json](data/products.json): Contiene los 18 productos iniciales y sus reseñas de ejemplo.
+
+[data/images/](data/images/): Imágenes de ejemplo que se copian a `uploads/` al iniciar.
+
+`uploads/`: Carpeta generada para las imágenes servidas por la aplicación y las nuevas subidas.
+
+[package.json](package.json): Dependencias y comandos `start` y `watch`.
+
+[package-lock.json](package-lock.json): Versiones resueltas de las dependencias de npm.
+
+[.gitignore](.gitignore): Excluye del repositorio las dependencias instaladas y los archivos generados, como las imágenes de `uploads/`.
+
+
 ### Participación de los integrantes
 
 #### Sergio Fernández González
