@@ -216,8 +216,9 @@ router.get('/product/:id', async (req, res, next) => {
             today: getToday(),
             review,
             ratingOptions: getRatingOptions(review.rating),
+            formTitle: 'Crear una reseña',
             submitText: 'Crear reseña',
-            editForm: { submitText: 'Guardar cambios' },
+            editForm: { formTitle: 'Editar reseña', submitText: 'Guardar cambios' },
         });
     } catch (error) {
         next(error);
@@ -247,7 +248,7 @@ router.get('/products/load', async function (req, res) {
             category: category
         });
 
-        // Evita devolver productos repetidos si se pide una página mayor que totalPages
+        // Avoid returning duplicate products when the requested page exceeds totalPages.
         if (requestedPage > result.totalPages) {
             return res.send('');
         }

@@ -52,10 +52,7 @@
             </div>
             <p class="text-muted d-none" id="no-reviews-message">Todavía no hay reseñas.</p>
         </section>
-        <section class="mt-5" id="review-form" aria-labelledby="review-form-title">
-            <h2 class="fw-bolder mb-4" id="review-form-title">Crear una reseña</h2>
-            {{> partials/review_form }}
-        </section>
+        {{> partials/review_form }}
         <template id="review-edit-template">
             {{#editForm}}{{> partials/review_form }}{{/editForm}}
         </template>
