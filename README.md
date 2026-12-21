@@ -371,7 +371,23 @@ He implementado la gestión de reseñas mediante AJAX, incluyendo su creación, 
 
 #### Alejandro Delgado Merino
 
-_Pendiente de completar._
+He implementado la validación y el envío mediante AJAX del formulario de creación y edición de productos. He añadido la validación Bootstrap con mensajes debajo de cada campo y comprobaciones JavaScript del nombre, precio, género, tipo de producto, color, tallas, descripción y materiales. También he implementado la comprobación en tiempo real de nombres duplicados mediante una consulta al servidor, excluyendo el propio producto al editar. Los errores se muestran mediante el modal Bootstrap común, conservando los datos para poder corregirlos y volver a intentarlo.
+
+**Cinco commits más significativos**
+
+1. [Añado validación Bootstrap al formulario de productos](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/76cebbb95c71f5ecec67c0edb5dc365bedf245d6)
+2. [Implemento validaciones JavaScript de productos](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/9ad0573d605234844e83bdf52c43a6af4d9ea0ec)
+3. [Comprobar nombres de productos duplicados mediante AJAX](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/0dfba66486e9ceff1ac20922dbe33dacfef2b695)
+4. [Enviar creación y edición de productos mediante AJAX](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/c0167f5eb2790a43421d2aa74b564f3c77757d3c)
+5. [Integrar spinner y modal de errores en el guardado de productos](https://github.com/CodeURJC-FW-2026-27/webapp16/commit/d984f0ffe170261e779868fb677b84b62ea558f3)
+
+**Archivos principales y módulos reutilizados**
+
+1. [public/js/product-form.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/public/js/product-form.js): validaciones en cliente, comprobación AJAX del nombre, envío del formulario y uso del spinner y el modal común.
+2. [views/form.html](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/views/form.html): formulario compartido de creación y edición, mensajes de validación Bootstrap e integración del script de productos.
+3. [src/router.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/src/router.js): ruta de comprobación de nombres y adaptación de las respuestas de creación y edición al formato JSON, manteniendo las validaciones del servidor.
+4. [src/database.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/src/database.js): módulo reutilizado para consultar nombres duplicados, excluyendo el identificador del producto que se está editando, y guardar los productos en MongoDB.
+5. [public/js/utils.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/public/js/utils.js): módulo común reutilizado mediante `setButtonLoading` y `showErrorModal` para mostrar el spinner y los errores.
 
 #### Diego Fernández
 
