@@ -49,10 +49,10 @@ async function loadMoreProducts() {
     let url = '/products/load?page=' + nextPage;
 
     if (search) {
-        url = url + '&search=' + search;
+        url = url + '&search=' + encodeURIComponent(search);
     }
     if (category) {
-        url = url + '&category=' + category;
+        url = url + '&category=' + encodeURIComponent(category);
     }
 
     try {
@@ -71,8 +71,7 @@ async function loadMoreProducts() {
         grid.innerHTML += html;
         currentPage = nextPage;
     } catch (error) {
-        currentPage = totalPages;
-        showErrorModal('Error al cargar productos', 'No se pudieron cargar más productos.');
+        showErrorModal('Error al cargar productos', 'No se pudieron cargar más productos. Cierra este mensaje y vuelve a desplazarte para intentarlo de nuevo.');
     } finally {
         isLoading = false;
         setSpinnerVisible('catalog-spinner', false);
