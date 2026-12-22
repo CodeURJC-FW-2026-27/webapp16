@@ -588,3 +588,5 @@ He implementado la infraestructura común de la interfaz de usuario para la Prá
 3. [src/router.js](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/src/router.js): ruta `/products/load` para devolver fragmentos HTML paginados y limpieza de las variables antiguas de paginación en la ruta principal.
 4. [views/index.html](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/views/index.html): adaptación del catálogo para integrar el scroll infinito y el indicador de carga.
 5. [views/partials/product_cards.html](https://github.com/CodeURJC-FW-2026-27/webapp16/blob/main/views/partials/product_cards.html): plantilla parcial reutilizada para renderizar los bloques de tarjetas de producto que se cargan dinámicamente.
+
+### Video demostrativo:https://youtu.be/l-96qA2ssB0
