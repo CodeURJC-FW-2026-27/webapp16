@@ -1,4 +1,4 @@
-// Shared UI helpers for Bootstrap modals and loading spinners
+
 
 let appModal = null;
 let pendingAction = null;
